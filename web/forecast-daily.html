@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>7 Day Forecast</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <div class="header">
+        <h1>7 Day Forecast</h1>
+        <div class="subtitle">High / low, F</div>
+      </div>
+      <section
+        id="chart"
+        class="chart"
+        aria-label="Daily high and low temperatures"
+      ></section>
+      <div class="legend" aria-label="Legend">
+        <span><i class="swatch swatch-high"></i>High</span>
+        <span><i class="swatch swatch-low"></i>Low</span>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

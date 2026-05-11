@@ -1,0 +1,26 @@
+[project]
+name = "nws-weather-mcp"
+version = "0.1.0"
+description = "Streaming HTTP MCP server for NWS Weather API with City,State and lat/lon support"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp>=2.14.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+nws-weather-mcp = "nws_weather_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+include = ["src/nws_weather_mcp"]

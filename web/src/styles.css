@@ -1,0 +1,142 @@
+:root {
+  color-scheme: light dark;
+  font-family: var(
+    --font-sans,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif
+  );
+  color: var(--color-text-primary, #172033);
+  background: var(--color-background-primary, #ffffff);
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+}
+
+.card {
+  border: 1px solid var(--color-border-primary, #d8dee8);
+  border-radius: var(--border-radius-md, 12px);
+  background: var(--color-background-secondary, #f7f9fc);
+  padding: 14px;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: var(--font-heading-sm-size, 18px);
+  line-height: 1.2;
+}
+
+.subtitle {
+  color: var(--color-text-secondary, #5f6b7a);
+  font-size: var(--font-text-xs-size, 12px);
+  white-space: nowrap;
+}
+
+.chart {
+  display: grid;
+  grid-template-columns: repeat(var(--day-count, 7), minmax(38px, 1fr));
+  align-items: end;
+  gap: 10px;
+  min-height: 205px;
+  padding-top: 8px;
+  border-bottom: 1px solid var(--color-border-primary, #d8dee8);
+}
+
+.day {
+  display: grid;
+  grid-template-rows: 160px auto;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bars {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 6px;
+  height: 160px;
+}
+
+.bar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 160px;
+  min-width: 18px;
+}
+
+.value {
+  font-size: 11px;
+  line-height: 1.1;
+  margin-bottom: 4px;
+  color: var(--color-text-secondary, #5f6b7a);
+}
+
+.bar {
+  width: 18px;
+  min-height: 4px;
+  border-radius: 6px 6px 2px 2px;
+}
+
+.bar.high {
+  background: #ef7b45;
+}
+
+.bar.low {
+  background: #4f8de3;
+}
+
+.label {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-primary, #172033);
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--color-text-secondary, #5f6b7a);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.swatch-high {
+  background: #ef7b45;
+}
+
+.swatch-low {
+  background: #4f8de3;
+}
+
+.empty {
+  color: var(--color-text-secondary, #5f6b7a);
+  font-size: 13px;
+  padding: 16px 0;
+}

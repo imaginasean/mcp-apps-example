@@ -1,0 +1,14 @@
+{
+  "name": "nws-weather-mcp-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.7.1",
+    "vite": "^8.0.11",
+    "vite-plugin-singlefile": "^2.3.3"
+  }
+}
