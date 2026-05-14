@@ -5,7 +5,7 @@ description = "Streaming HTTP MCP server for NWS Weather API with City,State and
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "fastmcp>=2.14.0",
+    "fastmcp>=3.2.0",
     "httpx>=0.27.0",
 ]
 
