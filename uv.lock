@@ -820,7 +820,7 @@ wheels = [
 ]
 
 [[package]]
-name = "nws-weather-mcp"
+name = "nws-weather-mcp-2"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

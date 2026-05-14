@@ -1,20 +1,20 @@
 services:
-  nws-weather-mcp:
+  nws-weather-mcp-2:
     build:
       context: .
       dockerfile: Dockerfile
-    image: nws-weather-mcp:latest
-    container_name: nws-weather-mcp
+    image: nws-weather-mcp-2:latest
+    container_name: nws-weather-mcp-2
     restart: always
     ports:
-      - "7412:7412"
+      - "9595:9595"
     environment:
       NWS_MCP_HOST: "0.0.0.0"
-      NWS_MCP_PORT: "7412"
+      NWS_MCP_PORT: "9595"
     healthcheck:
       test:
         - CMD-SHELL
-        - "curl -fsS -o /dev/null -w '%{http_code}' http://127.0.0.1:7412/mcp | grep -E '^(200|202|400|404|405|406)$$' || exit 1"
+        - "curl -fsS -o /dev/null -w '%{http_code}' http://127.0.0.1:9595/mcp | grep -E '^(200|202|400|404|405|406)$$' || exit 1"
       interval: 30s
       timeout: 5s
       start_period: 15s

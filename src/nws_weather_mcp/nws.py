@@ -12,7 +12,7 @@ from typing import Any
 import httpx
 
 NWS_BASE = "https://api.weather.gov"
-USER_AGENT = "NWS-Weather-MCP/0.1.0 (https://github.com/nws-weather-mcp; weather data)"
+USER_AGENT = "nws-weather-mcp-2/0.1.0 (https://github.com/nws-weather-mcp-2; weather data)"
 
 
 def _headers() -> dict[str, str]:

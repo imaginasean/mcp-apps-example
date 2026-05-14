@@ -9,15 +9,26 @@
   <body>
     <main class="card">
       <div class="header">
-        <h1>7 Day Forecast</h1>
-        <div class="subtitle">High / low, F</div>
+        <div class="header-left">
+          <button
+            id="back-btn"
+            class="back-btn"
+            type="button"
+            hidden
+            aria-label="Back to 7 day forecast"
+          >
+            <span aria-hidden="true">&larr;</span> Back
+          </button>
+          <h1 id="title">7 Day Forecast</h1>
+        </div>
+        <div class="subtitle" id="subtitle">High / low, F</div>
       </div>
       <section
         id="chart"
-        class="chart"
+        class="chart chart-daily"
         aria-label="Daily high and low temperatures"
       ></section>
-      <div class="legend" aria-label="Legend">
+      <div class="legend" id="legend" aria-label="Legend">
         <span><i class="swatch swatch-high"></i>High</span>
         <span><i class="swatch swatch-low"></i>Low</span>
       </div>

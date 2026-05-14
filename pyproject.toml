@@ -1,5 +1,5 @@
 [project]
-name = "nws-weather-mcp"
+name = "nws-weather-mcp-2"
 version = "0.1.0"
 description = "Streaming HTTP MCP server for NWS Weather API with City,State and lat/lon support"
 readme = "README.md"
@@ -16,7 +16,7 @@ dev = [
 ]
 
 [project.scripts]
-nws-weather-mcp = "nws_weather_mcp.server:main"
+nws-weather-mcp-2= "nws_weather_mcp.server:main"
 
 [build-system]
 requires = ["hatchling"]

@@ -148,14 +148,20 @@ Raw NWS metadata (geometry, units, generator timestamps) is omitted.
 """
 
 
-@mcp.tool()
+@mcp.tool(
+    output_schema=None,
+    meta={
+        "ui": {"resourceUri": FORECAST_DAILY_RESOURCE_URI},
+        "ui/resourceUri": FORECAST_DAILY_RESOURCE_URI,
+    },
+)
 def get_forecast_7day(
     city_state: str | None = None,
     latitude: float | None = None,
     longitude: float | None = None,
     geocoding_provider: str = "nominatim",
     detail: str = "ultra",
-) -> str:
+) -> ToolResult:
     """
     Get 7-day weather forecast (12-hour periods) for a location as a compact JSON list.
 
@@ -171,13 +177,21 @@ def get_forecast_7day(
     points = _get_points_from_input(city_state, latitude, longitude, geocoding_provider)
     url = points.get("properties", {}).get("forecast")
     if not url:
-        return json.dumps({"error": "No forecast URL in points response"})
+        error = {"error": "No forecast URL in points response"}
+        return ToolResult(content=json.dumps(error), structured_content=error)
     data = get_forecast(url)
-    out = compact_forecast(data, detail=detail)
-    return json.dumps(out, indent=2)
+    periods = compact_forecast(data, detail=detail)
+    daily = compact_forecast_daily(data)
+    structured = {
+        "forecast": daily,
+        "periods": periods,
+        "location": points.get("properties", {}).get("relativeLocation", {}),
+        "units": "F",
+    }
+    return ToolResult(content=json.dumps(periods, indent=2), structured_content=structured)
 
 
-@mcp.tool()
+@mcp.tool(output_schema=None)
 def get_forecast_hourly_7day(
     city_state: str | None = None,
     latitude: float | None = None,
@@ -186,7 +200,7 @@ def get_forecast_hourly_7day(
     detail: str = "ultra",
     hours: int = 24,
     step: int = 1,
-) -> str:
+) -> ToolResult:
     """
     Get hourly weather forecast for a location as a compact JSON list.
 
@@ -204,17 +218,24 @@ def get_forecast_hourly_7day(
     points = _get_points_from_input(city_state, latitude, longitude, geocoding_provider)
     url = points.get("properties", {}).get("forecastHourly")
     if not url:
-        return json.dumps({"error": "No forecastHourly URL in points response"})
+        error = {"error": "No forecastHourly URL in points response"}
+        return ToolResult(content=json.dumps(error), structured_content=error)
     data = get_forecast_hourly(url)
     out = compact_forecast_hourly(data, detail=detail, hours=hours, step=step)
-    return json.dumps(out, indent=2)
+    structured = {
+        "periods": out,
+        "location": points.get("properties", {}).get("relativeLocation", {}),
+        "units": "F",
+    }
+    return ToolResult(content=json.dumps(out, indent=2), structured_content=structured)
 
 
 @mcp.tool(
+    output_schema=None,
     meta={
         "ui": {"resourceUri": FORECAST_DAILY_RESOURCE_URI},
         "ui/resourceUri": FORECAST_DAILY_RESOURCE_URI,
-    }
+    },
 )
 def get_forecast_daily(
     city_state: str | None = None,

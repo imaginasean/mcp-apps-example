@@ -13,7 +13,7 @@ from typing import Any
 
 import httpx
 
-USER_AGENT = "NWS-Weather-MCP/0.1.0 (https://github.com/nws-weather-mcp; weather data)"
+USER_AGENT = "nws-weather-mcp-2/0.1.0 (https://github.com/nws-weather-mcp-2; weather data)"
 
 
 class GeocodingProvider(str, Enum):

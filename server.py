@@ -2,7 +2,7 @@
 """
 Entry point for NWS Weather MCP server.
 
-Run with: fastmcp run server.py:mcp --transport http --port 7412
+Run with: fastmcp run server.py:mcp --transport http --port 9595
 Or: python server.py
 """
 
